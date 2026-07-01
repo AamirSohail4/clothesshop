@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Settings\BusinessConfigurationController;
+use App\Http\Controllers\Settings\ModuleManagementController;
 use App\Http\Controllers\Settings\OpeningSetupController;
 use App\Http\Controllers\Settings\UserController;
 use App\Http\Controllers\SettingsController;
@@ -15,6 +17,16 @@ Route::middleware(['web', 'auth'])->prefix('settings')->name('settings.')->group
         Route::get('/review', [OpeningSetupController::class, 'review'])->name('review');
         Route::post('/complete', [OpeningSetupController::class, 'complete'])->name('complete');
         Route::get('/summary', [OpeningSetupController::class, 'show'])->name('show');
+    });
+
+    Route::middleware('role:admin')->prefix('business-configuration')->name('business-configuration.')->group(function () {
+        Route::get('/', [BusinessConfigurationController::class, 'edit'])->name('edit');
+        Route::put('/', [BusinessConfigurationController::class, 'update'])->name('update');
+    });
+
+    Route::middleware('role:admin')->prefix('module-management')->name('module-management.')->group(function () {
+        Route::get('/', [ModuleManagementController::class, 'edit'])->name('edit');
+        Route::put('/', [ModuleManagementController::class, 'update'])->name('update');
     });
 
     Route::middleware('role:admin')->prefix('users')->name('users.')->group(function () {

@@ -35,4 +35,9 @@ return [
         'cashier' => 'Cashier',
         'warehouse' => 'Warehouse',
     ],
+    'business_type' => [
+        'iron_store' => 'Iron Store',
+        'cloth_shop' => 'Cloth Shop',
+        'bakery' => 'Bakery',
+    ],
 ];

@@ -35,4 +35,9 @@ return [
         'cashier' => 'کیشیئر',
         'warehouse' => 'گودام',
     ],
+    'business_type' => [
+        'iron_store' => 'آئرن اسٹور',
+        'cloth_shop' => 'کپڑے کی دکان',
+        'bakery' => 'بیکری',
+    ],
 ];

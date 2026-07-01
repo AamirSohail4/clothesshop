@@ -50,7 +50,7 @@ return [
             'icon' => 'landmark',
             'color' => '#059669',
             'route' => 'accounts.dashboard',
-            'route_patterns' => ['accounts.*', 'ledger.*', 'trial-balance.*', 'expenses.*', 'supplier-ledger.*'],
+            'route_patterns' => ['accounts.*', 'ledger.*', 'trial-balance.*', 'supplier-ledger.*'],
         ],
         'reports' => [
             'label_key' => 'menu.reports',
@@ -59,6 +59,14 @@ return [
             'color' => '#4f46e5',
             'route' => 'reports.index',
             'route_patterns' => ['reports.*'],
+        ],
+        'expenses' => [
+            'label_key' => 'menu.expenses',
+            'description_key' => 'menu.expenses_desc',
+            'icon' => 'receipt',
+            'color' => '#dc2626',
+            'route' => 'expenses.index',
+            'route_patterns' => ['expenses.*'],
         ],
         'customers' => [
             'label_key' => 'menu.customers',
@@ -117,6 +125,8 @@ return [
             ['label_key' => 'menu.chart_of_accounts', 'route' => 'accounts.index', 'icon' => 'wallet'],
             ['label_key' => 'menu.general_ledger', 'route' => 'ledger.index', 'icon' => 'book-open'],
             ['label_key' => 'menu.trial_balance', 'route' => 'trial-balance.index', 'icon' => 'calculator'],
+        ],
+        'expenses' => [
             ['label_key' => 'menu.expense_list', 'route' => 'expenses.index', 'icon' => 'list'],
             ['label_key' => 'menu.record_expense', 'route' => 'expenses.create', 'icon' => 'receipt'],
         ],
@@ -124,7 +134,7 @@ return [
             ['label_key' => 'menu.reports_hub', 'route' => 'reports.index', 'icon' => 'layout-grid'],
             ['label_key' => 'menu.profit_loss', 'route' => 'reports.profit-loss', 'icon' => 'trending-up'],
             ['label_key' => 'menu.sales_analysis', 'route' => 'reports.sales', 'icon' => 'shopping-cart'],
-            ['label_key' => 'menu.purchase_analysis', 'route' => 'reports.purchases', 'icon' => 'shopping-bag'],
+            ['label_key' => 'menu.purchase_analysis', 'route' => 'reports.purchases', 'icon' => 'shopping-bag', 'visibility_module' => 'purchases'],
             ['label_key' => 'menu.stock_valuation', 'route' => 'reports.stock-valuation', 'icon' => 'package'],
             ['label_key' => 'menu.cash_flow', 'route' => 'reports.cash-flow', 'icon' => 'banknote'],
             ['label_key' => 'menu.daily_cash_report', 'route' => 'reports.daily-cash', 'icon' => 'wallet'],
@@ -139,6 +149,8 @@ return [
         ],
         'settings' => [
             ['label_key' => 'menu.general', 'route' => 'settings.index', 'icon' => 'settings'],
+            ['label_key' => 'business_configuration.title', 'route' => 'settings.business-configuration.edit', 'icon' => 'building-2'],
+            ['label_key' => 'module_management.title', 'route' => 'settings.module-management.edit', 'icon' => 'toggle-right'],
             ['label_key' => 'opening_setup.title', 'route' => 'settings.opening-setup.index', 'icon' => 'clipboard-check'],
             ['label_key' => 'settings.users_title', 'route' => 'settings.users.index', 'icon' => 'users'],
         ],
