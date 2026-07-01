@@ -1,0 +1,45 @@
+/* Assistant — self-hosted (same family as madinafood.pk), works offline */
+
+@font-face {
+    font-family: 'Assistant';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('../fonts/assistant/assistant-300.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Assistant';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/assistant/assistant-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Assistant';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/assistant/assistant-500.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Assistant';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/assistant/assistant-600.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Assistant';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/assistant/assistant-700.woff2') format('woff2');
+}
+
+html {
+    font-family: 'Assistant', sans-serif;
+}

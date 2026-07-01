@@ -1,0 +1,208 @@
+@font-face {
+    font-family: 'Noto Nastaliq Urdu';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/noto-nastaliq-urdu/noto-nastaliq-urdu-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Noto Nastaliq Urdu';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/noto-nastaliq-urdu/noto-nastaliq-urdu-600.woff2') format('woff2');
+}
+
+.erp-bilingual-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    line-height: 1.2;
+}
+
+.erp-bilingual-label--inline {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.erp-label-en {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.erp-label-ur {
+    font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+    font-size: 0.78em;
+    color: var(--erp-text-muted, #6c757d);
+    direction: rtl;
+    unicode-bidi: plaintext;
+    line-height: 1.5;
+}
+
+/* Inherit button/badge text color so Urdu matches English (e.g. white on primary) */
+.btn .erp-label-ur,
+.badge .erp-label-ur,
+.erp-badge .erp-label-ur {
+    color: inherit;
+}
+
+/* Buttons & badges: icon + English + Urdu on one line site-wide */
+.btn,
+a.btn,
+.input-group > .btn,
+.badge,
+.erp-badge {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.btn .erp-bilingual-label,
+a.btn .erp-bilingual-label,
+.input-group > .btn .erp-bilingual-label,
+.badge .erp-bilingual-label,
+.erp-badge .erp-bilingual-label {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    flex-wrap: nowrap;
+    line-height: 1.2;
+}
+
+.btn .erp-label-en,
+.btn .erp-label-ur,
+.badge .erp-label-en,
+.badge .erp-label-ur,
+.erp-badge .erp-label-en,
+.erp-badge .erp-label-ur {
+    display: inline;
+    white-space: nowrap;
+}
+
+.btn .erp-label-ur,
+.badge .erp-label-ur,
+.erp-badge .erp-label-ur {
+    font-size: 0.85em;
+    line-height: 1.2;
+}
+
+.btn-sm .erp-label-ur,
+.badge .erp-label-ur,
+.erp-badge .erp-label-ur {
+    font-size: 0.82em;
+}
+
+.btn-lg .erp-label-ur {
+    font-size: 0.88em;
+}
+
+/* Icon spacing: me-1/me-2 on icons inside flex buttons is redundant but harmless */
+.btn > i.bi,
+.btn > i.bi[class*="me-"],
+a.btn > i.bi {
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.btn-erp-primary .erp-label-ur,
+.btn-erp-primary .erp-label-en {
+    color: #fff;
+}
+
+.badge.bg-success .erp-label-ur,
+.badge.bg-danger .erp-label-ur,
+.badge.bg-primary .erp-label-ur,
+.badge.bg-warning .erp-label-ur,
+.badge.bg-info .erp-label-ur,
+.erp-badge.bg-success .erp-label-ur,
+.erp-badge.bg-danger .erp-label-ur,
+.erp-badge.bg-primary .erp-label-ur,
+.erp-badge.bg-warning .erp-label-ur,
+.erp-badge.bg-info .erp-label-ur {
+    color: inherit;
+}
+
+.erp-page-header h1 .erp-label-ur,
+.erp-form-section-title .erp-label-ur {
+    font-size: 0.72em;
+}
+
+.erp-stat-card .stat-label .erp-label-ur {
+    font-size: 0.7em;
+    margin-top: 0.1rem;
+}
+
+.erp-table th .erp-bilingual-label {
+    gap: 0;
+}
+
+.erp-table th:not(.text-end) .erp-bilingual-label {
+    align-items: flex-start;
+}
+
+.erp-table th.text-center .erp-bilingual-label {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.erp-table th.text-center .erp-label-en,
+.erp-table th.text-center .erp-label-ur {
+    width: 100%;
+    text-align: center;
+}
+
+.erp-table th.text-end {
+    text-align: right;
+}
+
+.erp-table th.text-end .erp-bilingual-label {
+    align-items: flex-end;
+    text-align: right;
+    width: 100%;
+}
+
+.erp-table th.text-end .erp-label-en,
+.erp-table th.text-end .erp-label-ur {
+    width: 100%;
+    text-align: right;
+}
+
+.erp-table th.text-end .erp-label-ur {
+    direction: rtl;
+    unicode-bidi: plaintext;
+}
+
+.erp-table td.text-end,
+.erp-table th.text-end {
+    font-variant-numeric: tabular-nums;
+}
+
+.erp-table th .erp-label-ur {
+    font-size: 0.68em;
+    display: block;
+}
+
+.erp-sidebar-nav .erp-nav-link .erp-bilingual-label {
+    gap: 0;
+}
+
+.erp-sidebar-nav .erp-label-ur {
+    font-size: 0.65em;
+}
+
+.erp-app-card-title .erp-label-ur {
+    font-size: 0.7em;
+}
+
+@media (max-width: 576px) {
+    .erp-label-ur {
+        font-size: 0.72em;
+    }
+}

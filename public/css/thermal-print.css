@@ -1,0 +1,293 @@
+/* Thermal receipt — 80mm roll printer */
+
+:root {
+    --thermal-width: 80mm;
+    --thermal-text: #000;
+    --thermal-muted: #444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.thermal-print-body {
+    margin: 0;
+    background: #eceff3;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--thermal-text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.thermal-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    background: #fff;
+    border-bottom: 1px solid #d1d5db;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    font-family: system-ui, sans-serif;
+}
+
+.thermal-toolbar-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.thermal-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.thermal-toolbar .btn {
+    font-size: 0.875rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    line-height: 1.5;
+}
+
+.thermal-toolbar .btn-outline-secondary {
+    background: #fff;
+    border-color: #d1d5db;
+    color: #111827;
+}
+
+.thermal-toolbar .btn-primary {
+    background: #714B67;
+    border-color: #714B67;
+    color: #fff;
+}
+
+.thermal-page-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0.5rem 2rem;
+}
+
+.thermal-sheet {
+    width: var(--thermal-width);
+    max-width: 100%;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    padding: 4mm 3mm;
+}
+
+.thermal-document {
+    width: 100%;
+}
+
+.thermal-center {
+    text-align: center;
+}
+
+.thermal-logo {
+    display: block;
+    margin: 0 auto 6px;
+    max-width: 52mm;
+    max-height: 16mm;
+    object-fit: contain;
+}
+
+.thermal-company-name {
+    margin: 0 0 2px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.thermal-company-tagline,
+.thermal-company-contact {
+    margin: 0;
+    font-size: 10px;
+    color: var(--thermal-muted);
+}
+
+.thermal-divider {
+    border: 0;
+    border-top: 1px dashed #000;
+    margin: 8px 0;
+}
+
+.thermal-divider-solid {
+    border-top-style: solid;
+}
+
+.thermal-badge {
+    display: inline-block;
+    margin: 4px 0;
+    padding: 2px 8px;
+    border: 1px solid #000;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.thermal-meta {
+    margin: 6px 0 0;
+}
+
+.thermal-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.thermal-row dt,
+.thermal-row dd {
+    margin: 0;
+}
+
+.thermal-row dt {
+    color: var(--thermal-muted);
+    flex-shrink: 0;
+}
+
+.thermal-row dd {
+    text-align: right;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.thermal-section-title {
+    margin: 0 0 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.thermal-customer-name {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.thermal-item {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px dotted #ccc;
+}
+
+.thermal-item:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.thermal-item-name {
+    display: block;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.thermal-item-desc {
+    display: block;
+    font-size: 10px;
+    color: var(--thermal-muted);
+}
+
+.thermal-item-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.thermal-totals .thermal-row dd {
+    min-width: 72px;
+}
+
+.thermal-total-grand {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid #000;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.thermal-total-due {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.thermal-footer {
+    margin-top: 8px;
+    font-size: 10px;
+    color: var(--thermal-muted);
+    text-align: center;
+}
+
+.thermal-footer p {
+    margin: 0 0 4px;
+}
+
+.document-verification-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 8px 0;
+}
+
+.document-verification-qr--thermal .document-qr-image {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.document-qr-label {
+    display: block;
+    margin-top: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.document-qr-url {
+    display: none;
+}
+
+@page {
+    size: 80mm auto;
+    margin: 2mm;
+}
+
+@media print {
+    body.thermal-print-body {
+        background: #fff;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .thermal-page-wrap {
+        padding: 0;
+    }
+
+    .thermal-sheet {
+        width: var(--thermal-width);
+        box-shadow: none;
+        padding: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .thermal-sheet {
+        width: 100%;
+    }
+}
