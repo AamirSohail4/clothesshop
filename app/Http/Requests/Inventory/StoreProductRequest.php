@@ -3,8 +3,8 @@
 namespace App\Http\Requests\Inventory;
 
 use App\Http\Requests\Inventory\Concerns\ValidatesProductUnits;
+use App\Models\Product;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreProductRequest extends FormRequest
 {
@@ -20,22 +20,17 @@ class StoreProductRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'product_category_id' => ['required', 'exists:product_categories,id'],
+        return array_merge([
             'unit_id' => ['required', 'exists:units,id'],
             'conversions' => ['nullable', 'array'],
             'conversions.*.unit_id' => ['nullable', 'exists:units,id'],
             'conversions.*.units_per_stock' => ['nullable', 'numeric', 'gt:0'],
             'conversions.*.sale_price' => ['nullable', 'numeric', 'min:0'],
             'name' => ['required', 'string', 'max:255'],
-            'sku' => ['required', 'string', 'max:100', Rule::unique('products', 'sku')],
-            'barcode' => ['nullable', 'string', 'max:100', Rule::unique('products', 'barcode')],
             'description' => ['nullable', 'string', 'max:2000'],
-            'purchase_price' => ['required', 'numeric', 'min:0'],
-            'sale_price' => ['required', 'numeric', 'min:0'],
             'min_stock' => ['nullable', 'numeric', 'min:0'],
             'is_active' => ['sometimes', 'boolean'],
-        ];
+        ], $this->productCategoryRules(), $this->productPricingRules(), $this->optionalProductFieldRules());
     }
 
     public function withValidator($validator): void

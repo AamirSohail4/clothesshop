@@ -117,6 +117,7 @@ return [
             ['label_key' => 'menu.stock_overview', 'route' => 'inventory.index', 'icon' => 'archive'],
             ['label_key' => 'menu.add_product', 'route' => 'inventory.products.create', 'icon' => 'plus-circle'],
             ['label_key' => 'menu.manage_units', 'route' => 'inventory.units.index', 'icon' => 'ruler'],
+            ['label_key' => 'menu.manage_categories', 'route' => 'inventory.categories.index', 'icon' => 'tags'],
             ['label_key' => 'menu.stock_history', 'route' => 'stock.history', 'icon' => 'history'],
             ['label_key' => 'menu.adjust_stock', 'route' => 'stock.adjust', 'icon' => 'sliders-horizontal'],
         ],

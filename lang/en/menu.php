@@ -32,6 +32,7 @@ return [
     'adjust_stock' => 'Adjust Stock',
     'add_product' => 'Add Product',
     'manage_units' => 'Stock Units',
+    'manage_categories' => 'Categories',
     'chart_of_accounts' => 'Chart of Accounts',
     'general_ledger' => 'General Ledger',
     'trial_balance' => 'Trial Balance',

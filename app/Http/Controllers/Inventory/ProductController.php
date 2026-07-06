@@ -9,7 +9,10 @@ use App\Http\Requests\Inventory\UpdateProductRequest;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Unit;
+use App\Services\Inventory\ProductFormManager;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -21,7 +24,9 @@ class ProductController extends Controller
 
     public function store(StoreProductRequest $request): RedirectResponse
     {
-        $product = Product::query()->create($request->productData());
+        $data = $request->productData();
+        $this->mergeProductImage($request, $data);
+        $product = Product::query()->create($data);
         app(\App\Services\ProductUnitService::class)->syncConversions($product, $request->conversionRows());
 
         return redirect()
@@ -41,7 +46,9 @@ class ProductController extends Controller
 
     public function update(UpdateProductRequest $request, Product $product): RedirectResponse
     {
-        $product->update($request->productData());
+        $data = $request->productData();
+        $this->mergeProductImage($request, $data, $product);
+        $product->update($data);
         app(\App\Services\ProductUnitService::class)->syncConversions($product, $request->conversionRows());
 
         return redirect()
@@ -71,8 +78,39 @@ class ProductController extends Controller
     protected function formData(): array
     {
         return [
-            'categories' => ProductCategory::query()->orderBy('name')->get(['id', 'name']),
+            'categoryTree' => ProductCategory::query()
+                ->whereNull('parent_id')
+                ->with(['children' => fn ($query) => $query->orderBy('name')])
+                ->orderBy('name')
+                ->get(),
             'units' => Unit::query()->orderBy('name')->get(['id', 'name', 'abbreviation']),
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    protected function mergeProductImage(StoreProductRequest|UpdateProductRequest $request, array &$data, ?Product $product = null): void
+    {
+        if (! app(ProductFormManager::class)->showsField('image')) {
+            unset($data['image']);
+
+            return;
+        }
+
+        if (! $request->hasFile('image')) {
+            unset($data['image']);
+
+            return;
+        }
+
+        /** @var UploadedFile $file */
+        $file = $request->file('image');
+
+        if ($product?->image) {
+            Storage::disk('public')->delete($product->image);
+        }
+
+        $data['image'] = $file->store('products', 'public');
     }
 }

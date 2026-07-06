@@ -21,6 +21,9 @@ class Product extends Model
         'name',
         'sku',
         'barcode',
+        'brand',
+        'color',
+        'size',
         'description',
         'purchase_price',
         'sale_price',
@@ -47,6 +50,15 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(ProductCategory::class, 'product_category_id');
+    }
+
+    public function imageUrl(): ?string
+    {
+        if (! $this->image) {
+            return null;
+        }
+
+        return asset('storage/'.$this->image);
     }
 
     public function unit(): BelongsTo

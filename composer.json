@@ -28,7 +28,9 @@
             "app/Support/intl_compat.php",
             "app/Support/bilingual_helpers.php",
             "app/Support/business_configuration_helpers.php",
-            "app/Support/erp_module_helpers.php"
+            "app/Support/erp_module_helpers.php",
+            "app/Support/sales_interface_helpers.php",
+            "app/Support/product_form_helpers.php"
         ],
         "psr-4": {
             "App\\": "app/",

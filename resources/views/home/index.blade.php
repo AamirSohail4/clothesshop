@@ -1,9 +1,9 @@
 @php
-    $formatMoney = fn ($a) => 'Rs '.number_format((float) $a, 0);
+    $dashboardLayout = business_dashboard_layout();
 @endphp
 
 <x-erp.layout :title="bilingual_en('erp.home')" :home="true">
-    <div class="erp-home">
+    <div class="erp-home erp-home-dashboard--{{ $dashboardLayout }}">
         <div class="erp-home-header mb-4">
             <a href="{{ route('home') }}" class="erp-home-brand d-inline-block mb-3" title="{{ config('company.name') }}">
                 <x-erp.logo class="erp-logo--home" height="56" />
@@ -14,58 +14,49 @@
                     :ur="__('home.welcome', ['name' => auth()->user()->name ?? 'User'], 'ur')"
                 />
             </h1>
-            <p class="text-muted mb-1">{{ config('erp.brand') }}</p>
+            <p class="text-muted mb-1">{{ business_configuration()->business_name }}</p>
             <p class="text-muted mb-0 small">
                 <x-erp.bilingual-label key="home.select_app" />
             </p>
         </div>
 
-        <div class="row g-3 mb-4">
-            <div class="col-sm-4">
-                <x-erp.stat-card
-                    label-key="home.today_sales"
-                    :value="$formatMoney($quickStats['today_sales'])"
-                    icon="bi-cash-stack"
-                    variant="success"
-                />
+        @if ($dashboardCards !== [])
+            <div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+                @foreach ($dashboardCards as $card)
+                    <div class="col">
+                        <x-erp.stat-card
+                            :label-key="$card['label_key']"
+                            :value="$card['value']"
+                            :icon="$card['icon']"
+                            :variant="$card['variant']"
+                            class="h-100"
+                        />
+                    </div>
+                @endforeach
             </div>
-            <div class="col-sm-4">
-                <x-erp.stat-card
-                    label-key="home.this_month"
-                    :value="$formatMoney($quickStats['monthly_sales'])"
-                    icon="bi-calendar3"
-                    variant="primary"
-                />
-            </div>
-            <div class="col-sm-4">
-                <x-erp.stat-card
-                    label-key="home.net_profit_mtd"
-                    :value="$formatMoney($quickStats['net_profit'])"
-                    icon="bi-graph-up-arrow"
-                    :variant="$quickStats['net_profit'] >= 0 ? 'success' : 'danger'"
-                />
-            </div>
-        </div>
+        @endif
 
         <h2 class="erp-home-section-title mb-3">
             <x-erp.bilingual-label key="home.apps" />
         </h2>
 
-        <div class="erp-apps-grid">
+        <div class="row row-cols-1 row-cols-md-3 g-3 erp-apps-grid">
             @foreach ($modules as $key => $module)
-                <a href="{{ route($module['route']) }}" class="erp-app-card" style="--app-color: {{ $module['color'] }}">
-                    <div class="erp-app-card-icon">
-                        <x-erp.icon :name="$module['icon']" :size="28" :stroke="1.75" />
-                    </div>
-                    <div class="erp-app-card-body">
-                        <div class="erp-app-card-title">
-                            <x-erp.bilingual-label :en="$module['label']" :ur="$module['label_ur'] ?? ''" />
+                <div class="col">
+                    <a href="{{ route($module['route']) }}" class="erp-app-card h-100" style="--app-color: {{ $module['color'] }}">
+                        <div class="erp-app-card-icon">
+                            <x-erp.icon :name="$module['icon']" :size="28" :stroke="1.75" />
                         </div>
-                        <div class="erp-app-card-desc">
-                            <x-erp.bilingual-label :en="$module['description'] ?? ''" :ur="$module['description_ur'] ?? ''" />
+                        <div class="erp-app-card-body">
+                            <div class="erp-app-card-title">
+                                <x-erp.bilingual-label :en="$module['label']" :ur="$module['label_ur'] ?? ''" />
+                            </div>
+                            <div class="erp-app-card-desc">
+                                <x-erp.bilingual-label :en="$module['description'] ?? ''" :ur="$module['description_ur'] ?? ''" />
+                            </div>
                         </div>
-                    </div>
-                </a>
+                    </a>
+                </div>
             @endforeach
         </div>
     </div>

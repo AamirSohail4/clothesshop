@@ -34,7 +34,7 @@
     <x-erp.alerts />
 
     <x-erp.card>
-        <form method="POST" action="{{ $action }}" class="p-3" id="product-form">
+        <form method="POST" action="{{ $action }}" class="p-3" id="product-form" enctype="multipart/form-data">
             @csrf
             @if ($isEdit)
                 @method('PUT')
@@ -48,30 +48,42 @@
                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
-                <div class="col-md-3">
-                    <x-erp.form-label key="inventory.sku" for="sku" :required="true" />
-                    <input type="text" name="sku" id="sku" class="form-control @error('sku') is-invalid @enderror"
-                           value="{{ old('sku', $product->sku ?? '') }}" required>
-                    @error('sku')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                </div>
-
-                <div class="col-md-3">
-                    <x-erp.form-label key="inventory.barcode" for="barcode" />
-                    <input type="text" name="barcode" id="barcode" class="form-control @error('barcode') is-invalid @enderror"
-                           value="{{ old('barcode', $product->barcode ?? '') }}">
-                    @error('barcode')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                </div>
+                @include('inventory.products.partials.optional-fields')
 
                 <div class="col-md-6">
-                    <x-erp.form-label key="inventory.category" for="product_category_id" :required="true" />
-                    <select name="product_category_id" id="product_category_id" class="form-select @error('product_category_id') is-invalid @enderror" required>
-                        <option value="">{{ bilingual_en('inventory.select_category') }}</option>
-                        @foreach ($categories as $category)
-                            <option value="{{ $category->id }}" @selected((string) old('product_category_id', $product->product_category_id ?? '') === (string) $category->id)>
-                                {{ $category->name }}
-                            </option>
+                    <x-erp.form-label key="inventory.category" for="product_category_id" :required="! product_form_optional_category()" />
+                    <select name="product_category_id" id="product_category_id" class="form-select @error('product_category_id') is-invalid @enderror" @if (! product_form_optional_category()) required @endif>
+                        <option value="">{{ product_form_optional_category() ? bilingual_en('inventory.no_category') : bilingual_en('inventory.select_category') }}</option>
+                        @foreach ($categoryTree as $parent)
+                            @if ($parent->children->isEmpty())
+                                <option value="{{ $parent->id }}" @selected((string) old('product_category_id', $product->product_category_id ?? '') === (string) $parent->id)>
+                                    {{ $parent->name }}
+                                </option>
+                            @else
+                                <optgroup label="{{ $parent->name }}">
+                                    @foreach ($parent->children as $child)
+                                        <option value="{{ $child->id }}" @selected((string) old('product_category_id', $product->product_category_id ?? '') === (string) $child->id)>
+                                            {{ $child->name }}
+                                        </option>
+                                    @endforeach
+                                </optgroup>
+                            @endif
                         @endforeach
                     </select>
+                    <div class="form-text">
+                        @if (product_form_optional_category())
+                            <x-erp.bilingual-label key="inventory.category_help_cloth_shop" />
+                            <br>
+                        @endif
+                        <a href="{{ route('inventory.categories.index') }}" class="text-decoration-none">
+                            <i class="bi bi-tags"></i>
+                            <x-erp.bilingual-label key="inventory.manage_categories" />
+                        </a>
+                        <a href="{{ route('inventory.categories.create', ['redirect' => url()->current()]) }}" class="text-decoration-none ms-2">
+                            <i class="bi bi-plus-circle"></i>
+                            <x-erp.bilingual-label key="inventory.add_category" />
+                        </a>
+                    </div>
                     @error('product_category_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
@@ -139,17 +151,26 @@
                     @error('unit_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
+                @php
+                    $priceRequired = ! product_form_relaxed_pricing();
+                @endphp
+
                 <div class="col-md-4">
-                    <x-erp.form-label key="inventory.purchase_price_stock" for="purchase_price" :required="true" />
+                    <x-erp.form-label key="inventory.purchase_price_stock" for="purchase_price" :required="$priceRequired" />
                     <input type="number" name="purchase_price" id="purchase_price" class="form-control @error('purchase_price') is-invalid @enderror"
-                           min="0" step="0.01" value="{{ old('purchase_price', $product->purchase_price ?? '') }}" required>
+                           min="0" step="0.01" value="{{ old('purchase_price', $product->purchase_price ?? '') }}" @if ($priceRequired) required @endif>
                     @error('purchase_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="col-md-4">
-                    <x-erp.form-label key="inventory.sale_price_stock" for="sale_price" :required="true" />
+                    <x-erp.form-label key="inventory.sale_price_stock" for="sale_price" :required="$priceRequired" />
                     <input type="number" name="sale_price" id="sale_price" class="form-control @error('sale_price') is-invalid @enderror"
-                           min="0" step="0.01" value="{{ old('sale_price', $product->sale_price ?? '') }}" required>
+                           min="0" step="0.01" value="{{ old('sale_price', $product->sale_price ?? '') }}" @if ($priceRequired) required @endif>
+                    @if (product_form_relaxed_pricing())
+                        <div class="form-text">
+                            <x-erp.bilingual-label key="inventory.sale_price_help_cloth_shop" />
+                        </div>
+                    @endif
                     @error('sale_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 

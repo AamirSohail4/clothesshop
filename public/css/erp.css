@@ -1619,10 +1619,8 @@ body.erp-body.erp-body--home {
     margin: 0;
 }
 
-.erp-apps-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-    gap: 1rem;
+.erp-apps-grid > .col {
+    display: flex;
 }
 
 .erp-app-card {
@@ -1630,6 +1628,7 @@ body.erp-body.erp-body--home {
     flex-direction: column;
     align-items: center;
     text-align: center;
+    width: 100%;
     padding: 1.35rem 1rem 1.15rem;
     background: var(--erp-card-bg);
     border: 1px solid var(--erp-border);
@@ -1883,10 +1882,6 @@ body.erp-body.erp-body--home {
     .erp-main {
         margin-left: 0;
     }
-
-    .erp-apps-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    }
 }
 
 .erp-opening-setup-steps {
@@ -1936,4 +1931,68 @@ body.erp-body.erp-body--home {
 .erp-opening-setup-step.is-active .erp-opening-setup-step__num {
     background: var(--erp-primary);
     color: #fff;
+}
+
+/* ── Sales interface: POS layouts ── */
+
+.pos-interface-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding: 0.65rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--erp-border);
+    background: var(--erp-card-bg);
+}
+
+.pos-interface-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.pos-interface--cloth-shop .pos-interface-topbar {
+    border-color: color-mix(in srgb, #0d9488 30%, var(--erp-border));
+    background: color-mix(in srgb, #0d9488 8%, var(--erp-card-bg));
+}
+
+.pos-interface--cloth-shop .pos-interface-badge {
+    color: #0d9488;
+}
+
+.pos-interface--bakery .pos-interface-topbar {
+    border-color: color-mix(in srgb, #d97706 30%, var(--erp-border));
+    background: color-mix(in srgb, #d97706 10%, var(--erp-card-bg));
+}
+
+.pos-interface--bakery .pos-interface-badge {
+    color: #d97706;
+}
+
+.pos-interface--cloth-shop .erp-form-statusbar,
+.pos-interface--bakery .erp-form-statusbar {
+    border-radius: 0.75rem;
+}
+
+.pos-interface--cloth-shop .erp-form-sidebar,
+.pos-interface--bakery .erp-form-sidebar {
+    position: sticky;
+    top: 1rem;
+}
+
+@media (min-width: 1200px) {
+    .pos-interface--cloth-shop .new-sale-form > form > .row,
+    .pos-interface--bakery .new-sale-form > form > .row {
+        align-items: flex-start;
+    }
+
+    .pos-interface--cloth-shop .erp-form-section--items,
+    .pos-interface--bakery .erp-form-section--items {
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: var(--erp-shadow);
+    }
 }

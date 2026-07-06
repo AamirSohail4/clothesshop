@@ -32,6 +32,7 @@ return [
     'adjust_stock' => 'اسٹاک ایڈجسٹ',
     'add_product' => 'مصنوعات شامل کریں',
     'manage_units' => 'اسٹاک یونٹس',
+    'manage_categories' => 'اقسام',
     'chart_of_accounts' => 'اکاؤنٹس کا چارٹ',
     'general_ledger' => 'عمومی کھاتہ',
     'trial_balance' => 'آزمائشی بیلنس',
